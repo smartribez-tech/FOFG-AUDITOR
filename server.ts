@@ -63,6 +63,27 @@ const statementResponseSchema: Schema = {
   required: ["bankName", "openingBalance", "closingBalance", "transactions"]
 };
 
+// Safe JSON parser handling potential truncation in large statements
+function parseJSONSafely(text: string) {
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    let cleaned = text.trim();
+    const lastBrace = cleaned.lastIndexOf('}');
+    if (lastBrace > 0 && !cleaned.endsWith('}')) {
+      cleaned = cleaned.substring(0, lastBrace + 1);
+    }
+    let openBraces = (cleaned.match(/{/g) || []).length;
+    let closeBraces = (cleaned.match(/}/g) || []).length;
+    let openBrackets = (cleaned.match(/\[/g) || []).length;
+    let closeBrackets = (cleaned.match(/\]/g) || []).length;
+
+    for (let i = 0; i < openBrackets - closeBrackets; i++) cleaned += ']';
+    for (let i = 0; i < openBraces - closeBraces; i++) cleaned += '}';
+    return JSON.parse(cleaned);
+  }
+}
+
 // API endpoint to parse bank statement files
 app.post('/api/audit/parse', upload.single('file'), async (req: Request, res: Response) => {
   try {
@@ -100,7 +121,7 @@ app.post('/api/audit/parse', upload.single('file'), async (req: Request, res: Re
       // PDF or Image -> Use Gemini Multimodal Vision / Document processing
       const base64Data = file.buffer.toString('base64');
       
-      const prompt = `You are SmartRibe Bank Statement Auditor. Analyze this bank statement document (${originalName}).
+      const prompt = `You are PRINCE STATEMENT OF ACCOUNT AUDITOR. Analyze this bank statement document (${originalName}).
 Extract all transactions, opening balance, closing balance, statement period, account details, and bank name.
 Ensure accurate classification of credits, debits, failed transactions, reversals, refunds, VAT, EMTL/Stamp duty, NIP transfer fees, SMS charges, and bank charges.
 For each transaction, assign the correct category based on the actual narration description.
@@ -126,6 +147,7 @@ Return structured JSON matching the requested schema.`;
           responseMimeType: 'application/json',
           responseSchema: statementResponseSchema,
           temperature: 0.1,
+          maxOutputTokens: 65536,
         }
       });
 
@@ -135,7 +157,7 @@ Return structured JSON matching the requested schema.`;
         throw new Error('Failed to extract statement data from AI model.');
       }
 
-      const parsedData = JSON.parse(resultText);
+      const parsedData = parseJSONSafely(resultText);
       if (manualBank && (!parsedData.bankName || parsedData.bankName === 'Unknown')) {
         parsedData.bankName = manualBank;
       }
@@ -150,7 +172,7 @@ Return structured JSON matching the requested schema.`;
     }
 
     // If it's a spreadsheet or text, process with Gemini text model
-    const prompt = `You are SmartRibe Bank Statement Auditor. Analyze this extracted bank statement data/text:
+    const prompt = `You are PRINCE STATEMENT OF ACCOUNT AUDITOR. Analyze this extracted bank statement data/text:
 ${extractedText}
 
 Extract all transactions, opening balance, closing balance, statement period, account details, and bank name.
@@ -165,6 +187,7 @@ Return structured JSON matching the requested schema.`;
         responseMimeType: 'application/json',
         responseSchema: statementResponseSchema,
         temperature: 0.1,
+        maxOutputTokens: 65536,
       }
     });
 
@@ -174,7 +197,7 @@ Return structured JSON matching the requested schema.`;
       throw new Error('Failed to process spreadsheet/text data with AI model.');
     }
 
-    const parsedData = JSON.parse(resultText);
+    const parsedData = parseJSONSafely(resultText);
     if (manualBank) parsedData.bankName = manualBank;
     if (manualCurrency) parsedData.currency = manualCurrency;
 
@@ -212,7 +235,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SmartRibe Bank Statement Auditor running on http://localhost:${PORT}`);
+    console.log(`PRINCE STATEMENT OF ACCOUNT AUDITOR running on http://localhost:${PORT}`);
   });
 }
 
