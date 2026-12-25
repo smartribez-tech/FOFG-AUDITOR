@@ -145,7 +145,7 @@ export const UploadView: React.FC<UploadViewProps> = ({
         </div>
         <div className="relative z-10 max-w-2xl space-y-4">
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-            Smartribe Bank Statement Auditor
+            PRINCE STATEMENT OF ACCOUNT AUDIT
           </h2>
           <p className="text-slate-300 text-sm sm:text-base font-normal leading-relaxed">
             Upload your bank statements to automatically extract transactions, categorize income and expenses, identify bank charges and VAT, and perform precise balance reconciliation.

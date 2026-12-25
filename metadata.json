@@ -1,5 +1,5 @@
 {
-  "name": "Smartribe Bank Statement Auditor",
+  "name": "PRINCE STATEMENT OF ACCOUNT AUDIT",
   "description": "Bank statement analysis, financial auditing, transaction categorization, and account reconciliation tool.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

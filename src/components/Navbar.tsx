@@ -17,7 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, hasActi
           </div>
           <div>
             <h1 className="font-bold text-lg tracking-tight text-white flex items-center gap-2">
-              Smartribe <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Auditor Pro</span>
+              PRINCE <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Audit Pro</span>
             </h1>
             <p className="text-xs text-slate-400 font-normal">Statement Analysis & Reconciliation</p>
           </div>
