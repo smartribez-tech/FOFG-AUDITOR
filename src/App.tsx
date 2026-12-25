@@ -89,7 +89,7 @@ export default function App() {
       </main>
 
       <footer className="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
-        PRINCE Statement of Account Audit Pro • Bank Statement Analysis & Reconciliation
+        PRINCE Statement of Account Auditor Pro • Bank Statement Analysis & Reconciliation
       </footer>
     </div>
   );

@@ -1,5 +1,5 @@
 {
-  "name": "PRINCE STATEMENT OF ACCOUNT AUDIT",
+  "name": "PRINCE STATEMENT OF ACCOUNT AUDITOR",
   "description": "Bank statement analysis, financial auditing, transaction categorization, and account reconciliation tool.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

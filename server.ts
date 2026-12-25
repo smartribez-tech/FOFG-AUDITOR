@@ -107,7 +107,7 @@ For each transaction, assign the correct category based on the actual narration 
 Return structured JSON matching the requested schema.`;
 
       const model = ai.models.generateContent({
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.5-flash-lite',
         contents: [
           {
             role: 'user',
@@ -159,7 +159,7 @@ Assign accurate categories based on narration descriptions.
 Return structured JSON matching the requested schema.`;
 
     const model = ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: prompt,
       config: {
         responseMimeType: 'application/json',
