@@ -85,6 +85,12 @@ export const UploadView: React.FC<UploadViewProps> = ({
         body: formData,
       });
 
+      const contentType = res.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) {
+        const text = await res.text();
+        throw new Error(text.includes('<!DOCTYPE') ? 'Server error or file size exceeds limit. Please try a smaller file or check server logs.' : text || 'Server returned invalid response.');
+      }
+
       const data = await res.json();
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Failed to process bank statement.');
