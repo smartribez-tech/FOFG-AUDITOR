@@ -1,0 +1,6 @@
+{
+  "name": "Smartribe Bank Statement Auditor",
+  "description": "Bank statement analysis, financial auditing, transaction categorization, and account reconciliation tool.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
